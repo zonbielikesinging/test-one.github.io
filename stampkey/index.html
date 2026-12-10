@@ -119,7 +119,7 @@
     .card h3 { margin: 0 0 10px; font-size: 1.1rem; }
     .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
-    section { padding: 44px 0; }
+    section { padding: 44px 0; scroll-margin-top: 76px; }
     .section-title {
       font-size: 1.7rem;
       margin: 0 0 10px;
@@ -469,16 +469,36 @@
       const statusMsg = document.getElementById("statusMsg");
       const submitBtn = document.getElementById("submitBtn");
 
+      function showFallback(prefix) {
+        statusMsg.className = "status-msg warn";
+        statusMsg.textContent = prefix + " ";
+        const mailLink = document.createElement("a");
+        const em = encodeURIComponent(document.getElementById("email").value || "");
+        const st = encodeURIComponent(document.getElementById("storeUrl").value || "");
+        const ap = encodeURIComponent(document.getElementById("currentApp").value || "");
+        const nd = encodeURIComponent(document.getElementById("need").value || "");
+        mailLink.href =
+          "mailto:zombielikedance@gmail.com?subject=" +
+          encodeURIComponent("StampKey Early Access Request") +
+          "&body=" +
+          encodeURIComponent("Email: " + decodeURIComponent(em) + "\nStore: " + decodeURIComponent(st) + "\nCurrent App: " + decodeURIComponent(ap) + "\nPain: " + decodeURIComponent(nd));
+        mailLink.textContent = "Click here to email zombielikedance@gmail.com directly.";
+        statusMsg.appendChild(mailLink);
+      }
+
       form.addEventListener("submit", async function (e) {
         e.preventDefault();
         const action = form.getAttribute("action") || "";
         submitBtn.disabled = true;
         submitBtn.textContent = "Submitting...";
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 12000);
         try {
           const resp = await fetch(action, {
             method: "POST",
             body: new FormData(form),
             headers: { Accept: "application/json" },
+            signal: controller.signal,
           });
           const data = await resp.json().catch(() => ({}));
           if (resp.ok && (data.success === "true" || data.success === true || data.ok)) {
@@ -487,14 +507,12 @@
               "You're on the early-access list! We will follow up by email within 24 hours to test your sample PDF or migration.";
             form.reset();
           } else {
-            statusMsg.className = "status-msg warn";
-            statusMsg.textContent =
-              data.message || "Submission failed. Please email zombielikedance@gmail.com directly.";
+            showFallback(data.message || "Submission could not be completed automatically.");
           }
         } catch (err) {
-          statusMsg.className = "status-msg warn";
-          statusMsg.textContent = "Network error while submitting. Please email zombielikedance@gmail.com directly.";
+          showFallback("Request timed out or blocked by network.");
         } finally {
+          clearTimeout(timer);
           submitBtn.disabled = false;
           submitBtn.textContent = "Join Early Access ($9/mo Locked)";
         }
