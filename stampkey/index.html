@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StampKey — $9/mo Shopify PDF Watermarking & License Key Delivery (No Revenue Caps)</title>
+  <meta name="description" content="Replace $39–$159/mo digital download apps. Dynamic buyer-email PDF stamping, atomic license key delivery, and zero annual sales caps for Shopify creators." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1a2333;
+      --border: #263248;
+      --text: #eef2f8;
+      --muted: #9aa7bd;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --good: #34d399;
+      --bad: #f87171;
+      --warn: #fbbf24;
+      --radius: 12px;
+      --maxw: 1040px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      background: rgba(11, 15, 23, 0.9);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 20px; font-size: 0.92rem; align-items: center; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .btn-sm {
+      background: var(--accent);
+      color: #06101a !important;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+    .btn-sm:hover { background: var(--accent-hover); }
+
+    .hero { padding: 64px 0 48px; text-align: center; }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.4vw, 3.15rem);
+      line-height: 1.15;
+      margin: 0 auto 18px;
+      max-width: 820px;
+      letter-spacing: -0.03em;
+    }
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px 26px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 34px;
+    }
+    .hero-points span::before { content: "✓ "; color: var(--good); font-weight: 700; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin: 36px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .card h3 { margin: 0 0 10px; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    section { padding: 44px 0; }
+    .section-title {
+      font-size: 1.7rem;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+      text-align: center;
+    }
+    .section-sub {
+      color: var(--muted);
+      text-align: center;
+      margin: 0 auto 28px;
+      max-width: 640px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: var(--surface-2); color: var(--muted); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    .col-us { background: rgba(56, 189, 248, 0.06); }
+    .yes { color: var(--good); font-weight: 600; }
+    .no { color: var(--bad); font-weight: 600; }
+    .mid { color: var(--warn); font-weight: 600; }
+
+    .calc-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .calc-controls { flex: 1 1 300px; }
+    .calc-controls label { display: block; font-weight: 600; margin-bottom: 8px; }
+    .calc-controls input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .calc-result {
+      flex: 1 1 280px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+    .calc-result .big { font-size: 1.55rem; font-weight: 700; color: var(--good); }
+
+    .waitlist-card {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: var(--radius);
+      padding: 30px;
+    }
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #06101a;
+      border: none;
+      border-radius: 8px;
+      padding: 13px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .form-note {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .status-msg {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .status-msg.ok {
+      display: block;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: var(--good);
+    }
+    .status-msg.warn {
+      display: block;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: var(--warn);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 40px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Stamp<span>Key</span></div>
+      <nav class="nav-links">
+        <a href="#compare">Compare</a>
+        <a href="#calculator">Savings</a>
+        <a href="#waitlist" class="btn-sm">Join Early Access</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">Built for Shopify Creators Tired of $39–$159/mo Revenue Caps</div>
+      <h1>Dynamic PDF Watermarking &amp; License Keys for Shopify — $9/mo Flat</h1>
+      <p class="subtitle">
+        Shopify's free Digital Downloads app won't stamp buyer emails on your PDFs or issue license keys.
+        Legacy apps punish your growth with $10k/yr sales caps and $87–$159/mo tiers.
+        Get both essentials at a predictable $9/mo with zero revenue limits.
+      </p>
+      <div class="hero-points">
+        <span>Zero annual sales caps</span>
+        <span>Per-order PDF buyer-email stamping</span>
+        <span>Atomic license key inventory</span>
+        <span>Free manual migration for first 10 stores</span>
+      </div>
+      <a href="#waitlist" class="btn-sm" style="display:inline-block;padding:12px 24px;font-size:1rem;">
+        Lock $9/mo + 3 Months Free Early Access
+      </a>
+    </section>
+
+    <section>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Anti-Leak PDF Stamping</h3>
+          <p>Automatically stamp each buyer's name, email, and Shopify order ID onto every PDF page at checkout, with optional print/copy permissions.</p>
+        </div>
+        <div class="card">
+          <h3>Atomic License Key Pool</h3>
+          <p>Upload CSV license pools or software serials. Concurrency-safe stock locking ensures two checkouts never receive the same activation key.</p>
+        </div>
+        <div class="card">
+          <h3>Predictable $9/mo Pricing</h3>
+          <p>No surprise upgrades when you cross $10,000 or $36,000 in trailing sales. Native Shopify billing with zero transaction cuts on your growth.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2 class="section-title">How StampKey Compares</h2>
+      <p class="section-sub">Stop paying $68+/mo combined just to protect ebooks, templates, courses, or software keys on Shopify Basic.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature / Cost</th>
+              <th class="col-us">StampKey (Early Access)</th>
+              <th>SendOwl (Launch / Grow / Scale)</th>
+              <th>Shopify Free Digital Downloads</th>
+              <th>Imprint Files</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Monthly Price</strong></td>
+              <td class="col-us yes">$9 / month flat</td>
+              <td class="no">$39 → $87 → $159 / month</td>
+              <td class="yes">$0 / month</td>
+              <td>Free tier; Paid from $8.99/mo</td>
+            </tr>
+            <tr>
+              <td><strong>Annual Revenue Cap</strong></td>
+              <td class="col-us yes">Unlimited sales</td>
+              <td class="no">$10k/yr cap on $39 plan; $36k on $87</td>
+              <td class="yes">Unlimited</td>
+              <td class="mid">File size limits by tier</td>
+            </tr>
+            <tr>
+              <td><strong>Dynamic PDF Buyer Watermark</strong></td>
+              <td class="col-us yes">Included (Buyer Email + Order ID)</td>
+              <td class="yes">Included</td>
+              <td class="no">Not supported</td>
+              <td class="yes">Included</td>
+            </tr>
+            <tr>
+              <td><strong>License Key Delivery</strong></td>
+              <td class="col-us yes">Included (CSV Pool + Atomic Lock)</td>
+              <td class="yes">Included</td>
+              <td class="no">Not supported</td>
+              <td class="no">PDF/file focused only</td>
+            </tr>
+            <tr>
+              <td><strong>Migration Support</strong></td>
+              <td class="col-us yes">Free concierge setup (First 10)</td>
+              <td class="mid">Self-serve</td>
+              <td class="mid">Manual re-upload</td>
+              <td class="mid">Self-serve</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="calc-box" id="calculator">
+        <div class="calc-controls">
+          <label for="revRange">Your Trailing 12-Month Digital Sales: <span id="revLabel">$18,000</span> / yr</label>
+          <input id="revRange" type="range" min="2000" max="120000" step="1000" value="18000" />
+          <p style="color:var(--muted);font-size:0.88rem;margin:8px 0 0;">
+            Slide to see what SendOwl's published revenue caps ($10k / $36k / $100k) cost per year vs. StampKey at $9/mo ($108/yr).
+          </p>
+        </div>
+        <div class="calc-result">
+          <div style="color:var(--muted);font-size:0.9rem;">SendOwl tier required: <strong id="tierName" style="color:var(--text);">Grow ($87/mo)</strong></div>
+          <div class="big" id="savingsVal">Save $936 / year</div>
+          <div style="color:var(--muted);font-size:0.85rem;margin-top:4px;">Estimated annual software savings with StampKey</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="waitlist">
+      <h2 class="section-title">Request Early Access &amp; Free Migration</h2>
+      <p class="section-sub">
+        We are onboarding the first 10 Shopify stores now: <strong>3 months free</strong>, locked <strong>$9/mo</strong> rate forever, and hands-on migration from SendOwl or Digital Downloads.
+      </p>
+      <div class="waitlist-card">
+        <!--
+          Zero-signup form backend via FormSubmit.co AJAX endpoint.
+          On the very first submission from the live GitHub Pages URL, FormSubmit sends
+          a 1-click activation email (plus a masked alias token) to zombielikedance@gmail.com.
+        -->
+        <form id="waitlistForm" action="https://formsubmit.co/ajax/zombielikedance@gmail.com" method="POST">
+          <div class="field">
+            <label for="email">Work / Store Owner Email *</label>
+            <input id="email" name="email" type="email" required placeholder="you@yourstore.com" />
+          </div>
+          <div class="field">
+            <label for="storeUrl">Shopify Store URL (Optional)</label>
+            <input id="storeUrl" name="store_url" type="text" placeholder="yourstore.myshopify.com or custom domain" />
+          </div>
+          <div class="field">
+            <label for="currentApp">What are you using today?</label>
+            <select id="currentApp" name="current_app">
+              <option value="SendOwl">SendOwl (looking to cut cost / avoid caps)</option>
+              <option value="Shopify Free Digital Downloads">Shopify Free Digital Downloads (need watermarking/keys)</option>
+              <option value="Sky Pilot / EDP / Other">Sky Pilot / EDP / Fileflare / Other</option>
+              <option value="Launching soon">Launching a new Shopify digital product store</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="need">What do you sell &amp; what's your biggest headache? *</label>
+            <textarea id="need" name="biggest_pain" rows="3" required placeholder="e.g., Selling 15MB PDF workbooks + Notion templates; worried about PDF sharing or SendOwl's $87/mo tier."></textarea>
+          </div>
+          <input type="hidden" name="_subject" value="New StampKey Early Access Waitlist Lead" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="offer" value="early_access_9_usd_3mo_free" />
+          <button type="submit" class="btn-primary" id="submitBtn">Join Early Access ($9/mo Locked)</button>
+          <div id="statusMsg" class="status-msg"></div>
+          <p class="form-note">
+            No credit card required today. We review each store personally within 24 hours.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 StampKey. Built independently for Shopify digital creators.</div>
+      <div style="display:flex;gap:18px;">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const range = document.getElementById("revRange");
+      const revLabel = document.getElementById("revLabel");
+      const tierName = document.getElementById("tierName");
+      const savingsVal = document.getElementById("savingsVal");
+
+      function updateCalc() {
+        const rev = Number(range.value);
+        revLabel.textContent = "$" + rev.toLocaleString();
+        let monthly = 39;
+        let label = "Launch ($39/mo)";
+        if (rev > 36000) {
+          monthly = 159;
+          label = "Scale ($159/mo)";
+        } else if (rev > 10000) {
+          monthly = 87;
+          label = "Grow ($87/mo)";
+        }
+        const diff = monthly * 12 - 9 * 12;
+        tierName.textContent = label;
+        savingsVal.textContent = "Save $" + diff.toLocaleString() + " / year";
+      }
+      range.addEventListener("input", updateCalc);
+      updateCalc();
+
+      const form = document.getElementById("waitlistForm");
+      const statusMsg = document.getElementById("statusMsg");
+      const submitBtn = document.getElementById("submitBtn");
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const action = form.getAttribute("action") || "";
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting...";
+        try {
+          const resp = await fetch(action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: { Accept: "application/json" },
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (resp.ok && (data.success === "true" || data.success === true || data.ok)) {
+            statusMsg.className = "status-msg ok";
+            statusMsg.textContent =
+              "You're on the early-access list! We will follow up by email within 24 hours to test your sample PDF or migration.";
+            form.reset();
+          } else {
+            statusMsg.className = "status-msg warn";
+            statusMsg.textContent =
+              data.message || "Submission failed. Please email zombielikedance@gmail.com directly.";
+          }
+        } catch (err) {
+          statusMsg.className = "status-msg warn";
+          statusMsg.textContent = "Network error while submitting. Please email zombielikedance@gmail.com directly.";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Join Early Access ($9/mo Locked)";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
