@@ -390,22 +390,21 @@
       </p>
       <div class="waitlist-card">
         <!--
-          Zero-signup form backend via FormSubmit.co AJAX endpoint.
-          On the very first submission from the live GitHub Pages URL, FormSubmit sends
-          a 1-click activation email (plus a masked alias token) to zombielikedance@gmail.com.
+          Direct silent submission to published Google Form ("StampKey Early Access").
+          Responses go straight into Google Forms & Google Sheets with zero backend maintenance.
         -->
-        <form id="waitlistForm" action="https://formsubmit.co/ajax/zombielikedance@gmail.com" method="POST">
+        <form id="waitlistForm" action="https://docs.google.com/forms/d/e/1FAIpQLSfoBcI9ZDeSAPdEfklxaZmK0NSS15hUAsURHbiwZC-AlXbqhQ/formResponse" method="POST">
           <div class="field">
             <label for="email">Work / Store Owner Email *</label>
-            <input id="email" name="email" type="email" required placeholder="you@yourstore.com" />
+            <input id="email" name="entry.1535891169" type="email" required placeholder="you@yourstore.com" />
           </div>
           <div class="field">
             <label for="storeUrl">Shopify Store URL (Optional)</label>
-            <input id="storeUrl" name="store_url" type="text" placeholder="yourstore.myshopify.com or custom domain" />
+            <input id="storeUrl" name="entry.2146700016" type="text" placeholder="yourstore.myshopify.com or custom domain" />
           </div>
           <div class="field">
             <label for="currentApp">What are you using today?</label>
-            <select id="currentApp" name="current_app">
+            <select id="currentApp" name="entry.562681744">
               <option value="SendOwl">SendOwl (looking to cut cost / avoid caps)</option>
               <option value="Shopify Free Digital Downloads">Shopify Free Digital Downloads (need watermarking/keys)</option>
               <option value="Sky Pilot / EDP / Other">Sky Pilot / EDP / Fileflare / Other</option>
@@ -414,11 +413,8 @@
           </div>
           <div class="field">
             <label for="need">What do you sell &amp; what's your biggest headache? *</label>
-            <textarea id="need" name="biggest_pain" rows="3" required placeholder="e.g., Selling 15MB PDF workbooks + Notion templates; worried about PDF sharing or SendOwl's $87/mo tier."></textarea>
+            <textarea id="need" name="entry.633346721" rows="3" required placeholder="e.g., Selling 15MB PDF workbooks + Notion templates; worried about PDF sharing or SendOwl's $87/mo tier."></textarea>
           </div>
-          <input type="hidden" name="_subject" value="New StampKey Early Access Waitlist Lead" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="offer" value="early_access_9_usd_3mo_free" />
           <button type="submit" class="btn-primary" id="submitBtn">Join Early Access ($9/mo Locked)</button>
           <div id="statusMsg" class="status-msg"></div>
           <p class="form-note">
@@ -492,22 +488,27 @@
         submitBtn.disabled = true;
         submitBtn.textContent = "Submitting...";
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 12000);
+        const timer = setTimeout(() => controller.abort(), 10000);
         try {
+          const params = new URLSearchParams();
+          params.append("entry.1535891169", document.getElementById("email").value || "");
+          params.append("entry.2146700016", document.getElementById("storeUrl").value || "");
+          params.append("entry.562681744", document.getElementById("currentApp").value || "");
+          params.append("entry.633346721", document.getElementById("need").value || "");
+
           const resp = await fetch(action, {
             method: "POST",
-            body: new FormData(form),
-            headers: { Accept: "application/json" },
+            mode: "no-cors",
+            body: params,
             signal: controller.signal,
           });
-          const data = await resp.json().catch(() => ({}));
-          if (resp.ok && (data.success === "true" || data.success === true || data.ok)) {
+          if (resp.type === "opaque" || resp.ok) {
             statusMsg.className = "status-msg ok";
             statusMsg.textContent =
               "You're on the early-access list! We will follow up by email within 24 hours to test your sample PDF or migration.";
             form.reset();
           } else {
-            showFallback(data.message || "Submission could not be completed automatically.");
+            showFallback("Submission could not be completed automatically.");
           }
         } catch (err) {
           showFallback("Request timed out or blocked by network.");
