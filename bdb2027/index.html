@@ -11,61 +11,66 @@
       --border: #1e293b;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --teal: #14b8a6;
-      --amber: #f59e0b;
-      --crimson: #ef4444;
-      --off: #38bdf8;
-      --def: #f97316;
+      --cyan: #22d3ee;
+      --gold: #facc15;
+      --blue: #60a5fa;
+      --coral: #f43f5e;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 16px 20px;
+      padding: 14px 18px;
     }
     .shell { max-width: 1180px; margin: 0 auto; }
     .header {
       display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
-      padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
     }
     .badge {
-      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
-      color: #38bdf8; text-transform: uppercase; margin-bottom: 4px;
+      display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em;
+      color: #38bdf8; text-transform: uppercase; margin-bottom: 3px;
     }
-    h1 { font-size: 19px; font-weight: 700; line-height: 1.25; }
-    .sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    h1 { font-size: 19.5px; font-weight: 700; line-height: 1.25; }
+    .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
     .controls {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
       background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 14px; margin-bottom: 12px;
+      padding: 9px 13px; margin-bottom: 10px;
     }
     select, button {
       background: #1e293b; color: var(--text); border: 1px solid #334155;
-      border-radius: 6px; padding: 6px 11px; font-size: 12.5px; cursor: pointer;
+      border-radius: 6px; padding: 6px 11px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
-    button.primary { background: var(--teal); color: #042f2e; font-weight: 700; border-color: var(--teal); }
-    input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--teal); }
+    button:hover { border-color: #64748b; }
+    button.primary { background: var(--cyan); color: #042f2e; font-weight: 700; border-color: var(--cyan); }
+    button.active-speed { background: #1e293b; border-color: var(--gold); color: var(--gold); }
+    input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--cyan); }
     .hud-grid {
-      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px;
     }
     .hud-card {
       background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px;
     }
-    .hud-lbl { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .hud-val { font-size: 16px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .hud-lbl { font-size: 10.8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+    .hud-val { font-size: 16.5px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
     .viz-stack { display: grid; grid-template-rows: auto auto; gap: 10px; }
     .panel {
       background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 12px; overflow: hidden;
+      padding: 9px 12px; overflow: hidden;
     }
     .panel-title {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 12px; color: var(--muted); margin-bottom: 6px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 12.2px; color: #cbd5e1; margin-bottom: 6px; font-weight: 600;
     }
     svg { display: block; width: 100%; height: auto; }
-    .legend { display: flex; gap: 16px; font-size: 11.5px; color: var(--muted); }
-    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #e2e8f0; align-items: center; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+    .dot-target {
+      display: inline-block; width: 13px; height: 13px; border-radius: 50%; margin-right: 5px; vertical-align: middle;
+      background: var(--cyan); border: 2.5px solid var(--gold); box-shadow: 0 0 0 1px #0f172a;
+    }
     body.capture-mode .controls { display: none; }
     body.capture-mode { padding: 10px 14px; }
   </style>
@@ -74,13 +79,13 @@
 <div class="shell">
   <div class="header">
     <div>
-      <div class="badge" id="badge-text">NEXT GEN TRACKING TACTICAL PLAY EXPLORER • REAL 10 HZ COHORT FRAMES</div>
+      <div class="badge">NEXT GEN TRACKING TACTICAL PLAY EXPLORER • REAL 10 HZ FRAMES</div>
       <h1 id="play-title">Loading play...</h1>
       <div class="sub" id="play-desc"></div>
     </div>
-    <div style="text-align:right; min-width: 180px;">
-      <div class="hud-lbl">COMBINE 40-YD / SHAPE</div>
-      <div class="hud-val" id="combine-badge" style="color:#14b8a6;">--</div>
+    <div style="text-align:right; min-width: 210px;">
+      <div class="hud-lbl">COMBINE 40-YD / SPRINT SHAPE</div>
+      <div class="hud-val" id="combine-badge" style="color:#22d3ee;">--</div>
       <div class="sub" id="matchup-badge">--</div>
     </div>
   </div>
@@ -88,9 +93,12 @@
   <div class="controls">
     <select id="play-select"></select>
     <button id="btn-play" class="primary">Pause</button>
+    <button id="btn-prev" title="Previous frame (-0.1s)">Prev (-0.1s)</button>
+    <button id="btn-next" title="Next frame (+0.1s)">Next (+0.1s)</button>
+    <button id="btn-speed" title="Toggle playback speed">1.0x</button>
     <button id="btn-reset">Reset</button>
     <input id="frame-slider" type="range" min="0" max="10" value="0" />
-    <span id="frame-readout" style="font-size:12px;color:#cbd5e1;min-width:92px;text-align:right;">t = 0.0s</span>
+    <span id="frame-readout" style="font-size:13px;font-weight:700;color:#e2e8f0;min-width:74px;text-align:right;font-variant-numeric:tabular-nums;">t = 0.0s</span>
   </div>
 
   <div class="hud-grid">
@@ -104,23 +112,24 @@
   <div class="viz-stack">
     <div class="panel">
       <div class="panel-title">
-        <span id="field-caption">SUNDAY TRACKED COHORT WINDOW (2023–2025 DRAFT CLASS PLAYERS &amp; ORIENTATION CONES)</span>
+        <span id="field-caption">Tracked Players: 2023–2025 Draftees Only (Veterans &amp; ball omitted in dataset)</span>
         <div class="legend">
-          <span><span class="dot" style="background:#38bdf8;"></span>Offense (Cohort)</span>
-          <span><span class="dot" style="background:#f97316;"></span>Defense (Cohort)</span>
-          <span><span class="dot" style="background:#14b8a6;"></span>Target WR + 1.5s Trail</span>
-          <span><span class="dot" style="background:#ef4444;"></span>Nearest Defender Gap</span>
+          <span><span class="dot-target"></span>Target WR (+1.5s Trail)</span>
+          <span><span class="dot" style="background:#60a5fa;"></span>Offense Teammate</span>
+          <span><span class="dot" style="background:#f43f5e;"></span>Defense</span>
+          <span><span class="dot" style="background:#f43f5e;box-shadow:0 0 0 2px #ef4444;"></span>Nearest Defender</span>
+          <span style="color:#facc15;font-weight:700;">★ Catch Spot</span>
         </div>
       </div>
-      <svg id="field-svg" viewBox="0 0 1100 390"></svg>
+      <svg id="field-svg" viewBox="0 0 1100 395"></svg>
     </div>
 
     <div class="panel">
       <div class="panel-title">
-        <span>SYNCHRONIZED 10 HZ TELEMETRY: LIVE PLAY SPEED VS. COMBINE 40-YD VELOCITY SIGNATURE</span>
-        <span id="telemetry-note" style="color:#cbd5e1;"></span>
+        <span id="sunday-title">SYNCHRONIZED SUNDAY TELEMETRY (POST-SNAP TIME) &amp; SEPARATE COMBINE 40-YD BENCHMARK</span>
+        <span style="color:#cbd5e1;font-size:11.5px;">Left: Live Game Play Clock (s) &nbsp;|&nbsp; Right: Separate Combine Dash Clock (0–4.5s)</span>
       </div>
-      <svg id="chart-svg" viewBox="0 0 1100 175"></svg>
+      <svg id="chart-svg" viewBox="0 0 1100 205"></svg>
     </div>
   </div>
 </div>
@@ -134,129 +143,345 @@ function el(tag, attrs = {}, parent = null) {
   return node;
 }
 
+const C_TARGET = "#22d3ee";
+const C_GOLD = "#facc15";
+const C_OFF = "#60a5fa";
+const C_DEF = "#f43f5e";
+
 let DATA = null;
 let curPlay = null;
 let curIdx = 0;
 let timer = null;
+let speedMult = 1.0;
 let xMinView = 0, xMaxView = 120;
+let yMinView = 0, yMaxView = 53.3;
+
+function humanRole(pos, side) {
+  const p = (pos || "").toUpperCase();
+  if (side === "OFF") {
+    if (p === "C") return "Teammate C";
+    if (p.includes("WR")) return "Teammate WR";
+    if (p.includes("TE")) return "Teammate TE";
+    if (p.includes("RB") || p.includes("FB") || p.includes("HB")) return "Teammate RB";
+    if (p === "QB") return "Teammate QB";
+    return p ? `Teammate ${p}` : "Offense";
+  }
+  if (p.includes("CB")) return "Def CB";
+  if (["S", "SS", "FS"].includes(p)) return "Def S";
+  if (p.includes("LB")) return "Def LB";
+  if (p.includes("EDGE") || ["DE", "DT", "NT", "DL"].includes(p)) return p === "EDGE" ? "Def EDGE" : "Def DL";
+  return p ? `Def ${p}` : "Defense";
+}
+
+let placedPills = [];
+
+function drawCapsule(parent, cx, cy, text, accentColor, fontSize = 12.5, align = "middle", avoidOverlap = false) {
+  const estW = text.length * fontSize * 0.59 + 16;
+  const h = fontSize + 9;
+  let rectX = align === "left" ? cx : (align === "right" ? cx - estW : cx - estW / 2);
+  rectX = Math.max(34, Math.min(1066 - estW, rectX));
+  let clampedY = Math.max(26 + h / 2, Math.min(368 - h / 2, cy));
+
+  if (avoidOverlap) {
+    for (const shift of [0, -(h + 6), (h + 6), -2 * (h + 6), 2 * (h + 6)]) {
+      const candY = Math.max(26 + h / 2, Math.min(368 - h / 2, clampedY + shift));
+      const rx = rectX, ry = candY - h / 2;
+      const hits = placedPills.some(b => rx < b.x + b.w + 4 && rx + estW + 4 > b.x && ry < b.y + b.h + 3 && ry + h + 3 > b.y);
+      if (!hits) {
+        clampedY = candY;
+        break;
+      }
+    }
+  }
+
+  const rectY = clampedY - h / 2;
+  el("rect", {
+    x: rectX, y: rectY, width: estW, height: h, rx: 6,
+    fill: "rgba(11, 17, 32, 0.92)", stroke: accentColor, "stroke-width": 1.3
+  }, parent);
+  const tNode = el("text", {
+    x: rectX + estW / 2, y: clampedY + fontSize * 0.35,
+    fill: "#f8fafc", "font-size": fontSize, "font-weight": 700, "text-anchor": "middle"
+  }, parent);
+  tNode.textContent = text;
+  const box = { x: rectX, y: rectY, w: estW, h };
+  if (avoidOverlap) placedPills.push(box);
+  return box;
+}
+
+function drawStar(parent, cx, cy, outerR = 11, innerR = 4.8) {
+  let pts = [];
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 === 0 ? outerR : innerR;
+    const ang = -Math.PI / 2 + (i * Math.PI) / 5;
+    pts.push(`${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`);
+  }
+  el("polygon", {
+    points: pts.join(" "),
+    fill: C_GOLD, stroke: "#0f172a", "stroke-width": 1.6
+  }, parent);
+}
+
+function drawCalloutBox(parent, anchorCorner, title, lines, accentColor) {
+  const boxW = 365;
+  const lineH = 21;
+  const boxH = 34 + lines.length * lineH;
+  let bx = anchorCorner.includes("right") ? 1054 - boxW : 46;
+  let by = anchorCorner.includes("bottom") ? 360 - boxH : 32;
+  el("rect", {
+    x: bx, y: by, width: boxW, height: boxH, rx: 9,
+    fill: "rgba(11, 17, 32, 0.94)", stroke: accentColor, "stroke-width": 2.2
+  }, parent);
+  el("rect", { x: bx, y: by, width: 7, height: boxH, rx: 3, fill: accentColor }, parent);
+  const hdr = el("text", {
+    x: bx + 18, y: by + 23, fill: accentColor,
+    "font-size": 12.5, "font-weight": 800, "letter-spacing": "0.05em"
+  }, parent);
+  hdr.textContent = title;
+  lines.forEach((ln, k) => {
+    const t = el("text", {
+      x: bx + 18, y: by + 46 + k * lineH, fill: "#f8fafc",
+      "font-size": 14, "font-weight": 700
+    }, parent);
+    t.textContent = ln;
+  });
+}
 
 function computeWindow(play) {
-  const xs = [];
+  const xs = [], ys = [];
   for (const fr of play.frames) {
-    if (fr.target) xs.push(fr.target.x);
-    if (fr.ball) xs.push(fr.ball.x);
+    for (const p of fr.players) {
+      xs.push(p.x);
+      ys.push(p.y);
+    }
   }
-  const lo = Math.max(0, Math.floor((Math.min(...xs) - 10) / 5) * 5);
-  const hi = Math.min(120, Math.ceil((Math.max(...xs) + 12) / 5) * 5);
-  const span = Math.max(40, hi - lo);
+  if (play.los_x != null) xs.push(play.los_x);
+  const lo = Math.max(0, Math.floor((Math.min(...xs) - 8) / 5) * 5);
+  const hi = Math.min(120, Math.ceil((Math.max(...xs) + 9) / 5) * 5);
+  const spanX = Math.max(35, hi - lo);
   xMinView = Math.max(0, lo);
-  xMaxView = Math.min(120, xMinView + span);
+  xMaxView = Math.min(120, xMinView + spanX);
+  if (xMaxView - xMinView < 35) xMinView = Math.max(0, xMaxView - 35);
+
+  let yLo = Math.max(-2, Math.floor(Math.min(...ys) - 7));
+  let yHi = Math.min(55.3, Math.ceil(Math.max(...ys) + 7));
+  if (yHi - yLo < 38) {
+    const mid = (yHi + yLo) / 2;
+    yLo = Math.max(-2, mid - 19);
+    yHi = Math.min(55.3, yLo + 38);
+    yLo = Math.max(-2, yHi - 38);
+  }
+  yMinView = yLo;
+  yMaxView = yHi;
 }
 
 function mapX(x) { return 30 + ((x - xMinView) / (xMaxView - xMinView)) * 1040; }
-function mapY(y) { return 20 + ((53.3 - y) / 53.3) * 350; }
+function mapY(y) { return 18 + ((yMaxView - y) / (yMaxView - yMinView)) * 359; }
 
 function renderFieldStatic(play) {
   const svg = document.getElementById("field-svg");
   svg.innerHTML = "";
-  el("rect", { x: 30, y: 20, width: 1040, height: 350, rx: 6, fill: "#0f291e", stroke: "#334155", "stroke-width": 1.5 }, svg);
+  el("rect", { x: 30, y: 18, width: 1040, height: 359, rx: 6, fill: "#0e291e", stroke: "#334155", "stroke-width": 1.6 }, svg);
+
   // Subtle endzones if visible
   if (xMinView < 10) {
     const w = mapX(10) - mapX(xMinView);
-    el("rect", { x: 30, y: 20, width: w, height: 350, fill: "#1e293b", opacity: 0.7 }, svg);
+    el("rect", { x: 30, y: 18, width: w, height: 359, fill: "#1e293b", opacity: 0.72 }, svg);
   }
   if (xMaxView > 110) {
     const x0 = mapX(110);
-    el("rect", { x: x0, y: 20, width: mapX(xMaxView) - x0, height: 350, fill: "#1e293b", opacity: 0.7 }, svg);
+    el("rect", { x: x0, y: 18, width: mapX(xMaxView) - x0, height: 359, fill: "#1e293b", opacity: 0.72 }, svg);
   }
-  // Alternating 5-yard turf bands & yard numbers
+
+  // Yard lines & large legible yard numbers (positioned cleanly above bottom sideline)
+  const yardNumY = yMinView <= 0.2 ? Math.min(362, mapY(0) - 10) : 367;
   for (let yd = Math.ceil(xMinView / 5) * 5; yd <= Math.floor(xMaxView / 5) * 5; yd += 5) {
     const px = mapX(yd);
     const isTen = yd % 10 === 0;
-    el("line", { x1: px, y1: 20, x2: px, y2: 370, stroke: "#475569", "stroke-width": isTen ? 1.4 : 0.7, "stroke-opacity": isTen ? 0.85 : 0.45 }, svg);
+    el("line", { x1: px, y1: 18, x2: px, y2: 377, stroke: "#475569", "stroke-width": isTen ? 1.6 : 0.8, "stroke-opacity": isTen ? 0.85 : 0.45 }, svg);
     if (isTen && yd >= 10 && yd <= 110) {
       const labelNum = yd <= 60 ? yd - 10 : 110 - yd;
       if (labelNum > 0) {
-        const t = el("text", { x: px, y: 358, fill: "#94a3b8", "font-size": 12, "font-weight": 700, "text-anchor": "middle", opacity: 0.75 }, svg);
+        const t = el("text", { x: px, y: yardNumY, fill: "#cbd5e1", "font-size": 14, "font-weight": 800, "text-anchor": "middle", opacity: 0.78 }, svg);
         t.textContent = String(labelNum);
       }
     }
   }
+
+  // Sidelines when in view
+  if (yMinView <= 0.2) {
+    const y0 = mapY(0);
+    el("line", { x1: 30, y1: y0, x2: 1070, y2: y0, stroke: "#cbd5e1", "stroke-width": 2.0, opacity: 0.6 }, svg);
+  }
+  if (yMaxView >= 53.1) {
+    const y53 = mapY(53.3);
+    el("line", { x1: 30, y1: y53, x2: 1070, y2: y53, stroke: "#cbd5e1", "stroke-width": 2.0, opacity: 0.6 }, svg);
+  }
+
   // Hash marks
   for (let yd = Math.ceil(xMinView); yd <= Math.floor(xMaxView); yd += 1) {
     const px = mapX(yd);
-    el("line", { x1: px, y1: mapY(23.58), x2: px, y2: mapY(23.58) + 4, stroke: "#64748b", "stroke-width": 0.7, opacity: 0.5 }, svg);
-    el("line", { x1: px, y1: mapY(29.75) - 4, x2: px, y2: mapY(29.75), stroke: "#64748b", "stroke-width": 0.7, opacity: 0.5 }, svg);
+    if (23.58 >= yMinView && 23.58 <= yMaxView) {
+      el("line", { x1: px, y1: mapY(23.58) - 2, x2: px, y2: mapY(23.58) + 3, stroke: "#64748b", "stroke-width": 0.9, opacity: 0.55 }, svg);
+    }
+    if (29.75 >= yMinView && 29.75 <= yMaxView) {
+      el("line", { x1: px, y1: mapY(29.75) - 3, x2: px, y2: mapY(29.75) + 2, stroke: "#64748b", "stroke-width": 0.9, opacity: 0.55 }, svg);
+    }
   }
+
+  // Line of Scrimmage (LOS) + Offense Attack Arrow
+  if (play.los_x != null) {
+    const lx = mapX(play.los_x);
+    el("line", { x1: lx, y1: 18, x2: lx, y2: 377, stroke: "#38bdf8", "stroke-width": 2.3, "stroke-dasharray": "7,5", opacity: 0.85 }, svg);
+    drawCapsule(svg, lx, 34, `LOS (${play.yardline_label || ""})`, "#38bdf8", 12);
+  }
+
+  // Offense direction arrow badge
+  const isRight = (play.play_direction || "right") === "right";
+  const dirTxt = isRight ? "OFFENSE ➔" : "⬅ OFFENSE";
+  drawCapsule(svg, isRight ? 105 : 995, 34, dirTxt, "#94a3b8", 12.5);
+
   el("g", { id: "dynamic-layer" }, svg);
 }
 
 function renderChart(play, idx) {
   const svg = document.getElementById("chart-svg");
   svg.innerHTML = "";
-  const W = 1100, H = 175, padL = 52, padR = 25, padT = 18, padB = 28;
-  const gw = W - padL - padR, gh = H - padT - padB;
-  const maxT = Math.max(play.frames[play.frames.length - 1].t, 5.0);
-  const maxS = 12.2;
-  const cx = (t) => padL + (Math.max(0, t) / maxT) * gw;
-  const cy = (s) => padT + (1 - Math.min(maxS, s) / maxS) * gh;
 
-  // Grid
-  for (const sVal of [0, 4, 8, 12]) {
-    const py = cy(sVal);
-    el("line", { x1: padL, y1: py, x2: W - padR, y2: py, stroke: "#1e293b", "stroke-width": 1 }, svg);
-    const lb = el("text", { x: padL - 8, y: py + 4, fill: "#94a3b8", "font-size": 10.5, "text-anchor": "end" }, svg);
+  // LEFT SUBPLOT: Sunday Live Play Clock (Post-Snap Time)
+  const W = 1100, H = 205;
+  const lX0 = 58, lX1 = 755, lW = lX1 - lX0;
+  const pT = 30, pB = 34, gh = H - pT - pB;
+  const maxT = Math.max(play.frames[play.frames.length - 1].t, 5.0);
+  const allClose = play.frames.map(f => f.nearest_def ? f.nearest_def.closing_v : 0);
+  const minS = Math.min(...allClose) < -0.5 ? -4.0 : 0.0;
+  const maxS = 12.2;
+  const cxL = (t) => lX0 + (Math.max(0, t) / maxT) * lW;
+  const cyL = (s) => pT + (1 - (Math.max(minS, Math.min(maxS, s)) - minS) / (maxS - minS)) * gh;
+
+  const lTitle = el("text", { x: lX0, y: 17, fill: "#e2e8f0", "font-size": 12.2, "font-weight": 700 }, svg);
+  lTitle.textContent = `A. SUNDAY PLAY TIMELINE (POST-SNAP 0–${maxT.toFixed(1)}s): WR SPEED VS. DEFENDER CLOSING`;
+
+  const yTicks = minS < 0 ? [-4, 0, 4, 8, 12] : [0, 4, 8, 12];
+  for (const sVal of yTicks) {
+    const py = cyL(sVal);
+    el("line", { x1: lX0, y1: py, x2: lX1, y2: py, stroke: sVal === 0 ? "#475569" : "#1e293b", "stroke-width": sVal === 0 ? 1.3 : 1 }, svg);
+    const lb = el("text", { x: lX0 - 8, y: py + 4, fill: "#cbd5e1", "font-size": 11.5, "font-weight": 600, "text-anchor": "end" }, svg);
     lb.textContent = `${sVal}`;
   }
-  const yLbl = el("text", { x: 14, y: padT + gh / 2, fill: "#94a3b8", "font-size": 10.5, transform: `rotate(-90 14 ${padT + gh / 2})`, "text-anchor": "middle" }, svg);
+  for (let ts = 0; ts <= Math.floor(maxT); ts += 1) {
+    const px = cxL(ts);
+    el("line", { x1: px, y1: H - pB, x2: px, y2: H - pB + 4, stroke: "#64748b", "stroke-width": 1 }, svg);
+    const tb = el("text", { x: px, y: H - pB + 16, fill: "#94a3b8", "font-size": 11, "text-anchor": "middle" }, svg);
+    tb.textContent = `${ts}s`;
+  }
+  const yLbl = el("text", { x: 15, y: pT + gh / 2, fill: "#cbd5e1", "font-size": 11.5, "font-weight": 600, transform: `rotate(-90 15 ${pT + gh / 2})`, "text-anchor": "middle" }, svg);
   yLbl.textContent = "Speed (yd/s)";
 
-  // Throw & Catch vertical markers
   if (play.throw_t !== null) {
-    const tx = cx(play.throw_t);
-    el("line", { x1: tx, y1: padT, x2: tx, y2: H - padB, stroke: "#64748b", "stroke-dasharray": "4,3", "stroke-width": 1.2 }, svg);
-    const tl = el("text", { x: tx + 4, y: padT + 11, fill: "#cbd5e1", "font-size": 10 }, svg);
+    const tx = cxL(play.throw_t);
+    el("line", { x1: tx, y1: pT, x2: tx, y2: H - pB, stroke: "#94a3b8", "stroke-dasharray": "4,3", "stroke-width": 1.3 }, svg);
+    const tl = el("text", { x: tx + 4, y: pT + 13, fill: "#e2e8f0", "font-size": 11, "font-weight": 700 }, svg);
     tl.textContent = `Throw (${play.throw_t}s)`;
   }
   if (play.catch_t !== null) {
-    const kx = cx(play.catch_t);
-    el("rect", { x: kx, y: padT, width: Math.max(4, cx(Math.min(maxT, play.catch_t + 1.0)) - kx), height: gh, fill: "#14b8a6", opacity: 0.12 }, svg);
-    el("line", { x1: kx, y1: padT, x2: kx, y2: H - padB, stroke: "#14b8a6", "stroke-width": 1.6 }, svg);
-    const nearRight = kx > W - padR - 145;
-    const kl = el("text", { x: nearRight ? kx - 5 : kx + 4, y: padT + 11, fill: "#14b8a6", "font-size": 10.5, "font-weight": 700, "text-anchor": nearRight ? "end" : "start" }, svg);
-    kl.textContent = `Catch (${play.catch_t}s) + 1s Burst`;
+    const kx = cxL(play.catch_t);
+    const bxEnd = cxL(Math.min(maxT, play.catch_t + 1.0));
+    el("rect", { x: kx, y: pT, width: Math.max(4, bxEnd - kx), height: gh, fill: C_TARGET, opacity: 0.14 }, svg);
+    el("line", { x1: kx, y1: pT, x2: kx, y2: H - pB, stroke: C_GOLD, "stroke-width": 2.0 }, svg);
+    const nearRight = kx > lX1 - 155;
+    const kl = el("text", { x: nearRight ? kx - 5 : kx + 5, y: pT + 13, fill: C_GOLD, "font-size": 11.2, "font-weight": 700, "text-anchor": nearRight ? "end" : "start" }, svg);
+    kl.textContent = `Catch (${play.catch_t}s) +1s Burst`;
   }
 
-  // Combine 40-yd reference curve overlaid from t=0..4.5s (faint dashed amber)
-  const cc = play.combine_curve;
-  if (cc && cc.t.length > 1) {
-    let dComb = "";
-    for (let i = 0; i < cc.t.length; i++) {
-      dComb += (i === 0 ? "M" : "L") + `${cx(cc.t[i]).toFixed(1)},${cy(cc.s[i]).toFixed(1)} `;
-    }
-    el("path", { d: dComb, fill: "none", stroke: "#f59e0b", "stroke-width": 1.8, "stroke-dasharray": "5,4", opacity: 0.65 }, svg);
-  }
-
-  // Live Sunday WR Speed curve up to current frame
-  const pts = [];
+  // Defender Closing Speed (dashed coral)
+  const dPts = [];
   for (let i = 0; i <= idx; i++) {
     const fr = play.frames[i];
-    if (fr.t >= 0 && fr.target) pts.push(`${cx(fr.t).toFixed(1)},${cy(fr.target.s).toFixed(1)}`);
+    if (fr.t >= 0 && fr.nearest_def) dPts.push(`${cxL(fr.t).toFixed(1)},${cyL(fr.nearest_def.closing_v).toFixed(1)}`);
   }
-  if (pts.length > 1) {
-    el("path", { d: "M" + pts.join(" L"), fill: "none", stroke: "#14b8a6", "stroke-width": 2.8 }, svg);
-  }
-  const curFr = play.frames[idx];
-  if (curFr.t >= 0 && curFr.target) {
-    el("circle", { cx: cx(curFr.t), cy: cy(curFr.target.s), r: 5, fill: "#14b8a6", stroke: "#ffffff", "stroke-width": 1.5 }, svg);
+  if (dPts.length > 1) {
+    el("path", { d: "M" + dPts.join(" L"), fill: "none", stroke: C_DEF, "stroke-width": 2.3, "stroke-dasharray": "5,4" }, svg);
   }
 
-  // Bottom Legend inside chart panel
-  const leg = el("text", { x: W - padR, y: H - 6, fill: "#94a3b8", "font-size": 10.5, "text-anchor": "end" }, svg);
-  leg.textContent = "Solid Teal: Live NFL Sunday Target WR Speed   |   Dashed Amber: Combine 40-Yd 10 Hz Velocity Curve";
+  // Live Sunday Target WR Speed (solid cyan)
+  const wPts = [];
+  for (let i = 0; i <= idx; i++) {
+    const fr = play.frames[i];
+    if (fr.t >= 0 && fr.target) wPts.push(`${cxL(fr.t).toFixed(1)},${cyL(fr.target.s).toFixed(1)}`);
+  }
+  if (wPts.length > 1) {
+    el("path", { d: "M" + wPts.join(" L"), fill: "none", stroke: C_TARGET, "stroke-width": 3.0 }, svg);
+  }
+
+  const curFr = play.frames[idx];
+  if (curFr.t >= 0) {
+    if (curFr.nearest_def) {
+      el("circle", { cx: cxL(curFr.t), cy: cyL(curFr.nearest_def.closing_v), r: 4.2, fill: C_DEF, stroke: "#ffffff", "stroke-width": 1.3 }, svg);
+    }
+    if (curFr.target) {
+      el("circle", { cx: cxL(curFr.t), cy: cyL(curFr.target.s), r: 5.5, fill: C_TARGET, stroke: C_GOLD, "stroke-width": 1.8 }, svg);
+    }
+  }
+
+  // Left legend footer
+  const legL = el("text", { x: lX0, y: H - 4, fill: "#cbd5e1", "font-size": 11.2, "font-weight": 600 }, svg);
+  legL.textContent = "Solid Cyan: Target WR Speed (yd/s)   |   Dashed Coral: Nearest Def Closing Speed (yd/s)";
+
+  // RIGHT SUBPLOT: Independent Combine 40-Yd Dash Clock (0–4.5s)
+  const rBoxX = 782, rBoxY = 4, rBoxW = 308, rBoxH = H - 8;
+  el("rect", { x: rBoxX, y: rBoxY, width: rBoxW, height: rBoxH, rx: 8, fill: "#0b1324", stroke: "#334155", "stroke-width": 1.2 }, svg);
+  const rTitle = el("text", { x: rBoxX + 14, y: 23, fill: C_GOLD, "font-size": 11.6, "font-weight": 700 }, svg);
+  rTitle.textContent = "B. COMBINE 40-YD DASH (SEPARATE 0–4.5s AXIS)";
+
+  const rX0 = rBoxX + 36, rX1 = rBoxX + rBoxW - 14, rW = rX1 - rX0;
+  const rT = 36, rB = H - 34, rH = rB - rT;
+  const cxR = (t) => rX0 + (Math.min(4.6, Math.max(0, t)) / 4.6) * rW;
+  const cyR = (s) => rT + (1 - Math.min(12.2, Math.max(0, s)) / 12.2) * rH;
+
+  for (const sVal of [0, 6, 12]) {
+    const py = cyR(sVal);
+    el("line", { x1: rX0, y1: py, x2: rX1, y2: py, stroke: "#1e293b", "stroke-width": 1 }, svg);
+    const lb = el("text", { x: rX0 - 6, y: py + 4, fill: "#94a3b8", "font-size": 10.5, "text-anchor": "end" }, svg);
+    lb.textContent = `${sVal}`;
+  }
+  for (const ts of [0, 1.5, 3.0, 4.5]) {
+    const px = cxR(ts);
+    const tb = el("text", { x: px, y: rB + 14, fill: "#94a3b8", "font-size": 10.2, "text-anchor": "middle" }, svg);
+    tb.textContent = `${ts}s`;
+  }
+
+  // Contrast opposite archetype equal-40s curve (dashed muted gold)
+  const ccAlt = play.contrast_curve;
+  if (ccAlt && ccAlt.t.length > 1) {
+    let dAlt = "";
+    for (let i = 0; i < ccAlt.t.length; i++) dAlt += (i === 0 ? "M" : "L") + `${cxR(ccAlt.t[i]).toFixed(1)},${cyR(ccAlt.s[i]).toFixed(1)} `;
+    el("path", { d: dAlt, fill: "none", stroke: "#f59e0b", "stroke-width": 1.8, "stroke-dasharray": "4,3", opacity: 0.78 }, svg);
+  }
+  // This WR Combine 40-Yd curve (solid cyan)
+  const cc = play.combine_curve;
+  if (cc && cc.t.length > 1) {
+    let dC = "";
+    for (let i = 0; i < cc.t.length; i++) dC += (i === 0 ? "M" : "L") + `${cxR(cc.t[i]).toFixed(1)},${cyR(cc.s[i]).toFixed(1)} `;
+    el("path", { d: dC, fill: "none", stroke: C_TARGET, "stroke-width": 2.6 }, svg);
+  }
+  const cNote = el("text", { x: rBoxX + 14, y: H - 10, fill: "#cbd5e1", "font-size": 10.6, "font-weight": 600 }, svg);
+  const altLast = ccAlt ? ccAlt.name.split(" ").pop() : "Alt";
+  const selfLast = play.target_name.split(" ").pop();
+  cNote.textContent = `Cyan: ${selfLast} (${play.resid40 >= 0 ? "+" : ""}${play.resid40.toFixed(2)})  |  Dashed: ${altLast}`;
 }
 
-function renderFrame(idx) {
+function chooseCalloutCorner(fr) {
+  // Pick an uncluttered corner away from Target WR and Nearest Defender
+  const midY = (yMinView + yMaxView) / 2;
+  const targetY = fr.target ? fr.target.y : midY;
+  const isRightPlay = (curPlay.play_direction || "right") === "right";
+  const vCorner = targetY > midY ? "bottom" : "top";
+  const hCorner = isRightPlay ? "right" : "left";
+  return `${vCorner}-${hCorner}`;
+}
+
+function renderFrame(idx, opts = {}) {
   curIdx = Math.max(0, Math.min(idx, curPlay.frames.length - 1));
   const fr = curPlay.frames[curIdx];
   document.getElementById("frame-slider").value = curIdx;
@@ -267,80 +492,124 @@ function renderFrame(idx) {
   }
   if (fr.nearest_def) {
     document.getElementById("hud-dist").textContent = `${fr.nearest_def.dist.toFixed(2)} yds`;
-    document.getElementById("hud-dist").style.color = fr.nearest_def.dist < 3.0 ? "#ef4444" : "#f8fafc";
+    document.getElementById("hud-dist").style.color = fr.nearest_def.dist < 3.0 ? "#f43f5e" : "#f8fafc";
     document.getElementById("hud-close").textContent = `${fr.nearest_def.closing_v >= 0 ? "+" : ""}${fr.nearest_def.closing_v.toFixed(2)} yd/s`;
   }
 
   const dyn = document.getElementById("dynamic-layer");
   dyn.innerHTML = "";
+  placedPills = [];
 
-  // Draw 1.5s (15 frame) glowing speed-colored motion trail for Target WR
+  // Gold Star Catch Marker (visible from catch_t onward; labeled once WR separates from spot)
+  if (curPlay.catch_xy && curPlay.catch_t != null && fr.t >= curPlay.catch_t - 0.01) {
+    const sx = mapX(curPlay.catch_xy.x), sy = mapY(curPlay.catch_xy.y);
+    drawStar(dyn, sx, sy, 12.5, 5.2);
+    if (fr.target && Math.hypot(fr.target.x - curPlay.catch_xy.x, fr.target.y - curPlay.catch_xy.y) > 2.8) {
+      drawCapsule(dyn, sx, sy + 22, "★ Catch Spot", C_GOLD, 11.2, "middle", true);
+    }
+  }
+
+  // 1.5s glowing cyan trail for Target WR (ALWAYS Cyan!)
   const trailStart = Math.max(0, curIdx - 15);
   for (let k = trailStart; k < curIdx; k++) {
     const f0 = curPlay.frames[k], f1 = curPlay.frames[k + 1];
     if (f0.target && f1.target) {
-      const alpha = 0.2 + 0.8 * ((k - trailStart) / 15);
+      const alpha = 0.22 + 0.78 * ((k - trailStart) / 15);
       el("line", {
         x1: mapX(f0.target.x), y1: mapY(f0.target.y),
         x2: mapX(f1.target.x), y2: mapY(f1.target.y),
-        stroke: curPlay.resid40 < 0 ? "#14b8a6" : "#f59e0b",
-        "stroke-width": 4.2, "stroke-linecap": "round", opacity: alpha.toFixed(2)
+        stroke: C_TARGET, "stroke-width": 5.0, "stroke-linecap": "round", opacity: alpha.toFixed(2)
       }, dyn);
     }
   }
 
-  // Nearest-defender separation line + ring around nearest defender
+  // Nearest-defender separation line + double halo ring
   if (fr.target && fr.nearest_def) {
     const tx = mapX(fr.target.x), ty = mapY(fr.target.y);
     const dx = mapX(fr.nearest_def.x), dy = mapY(fr.nearest_def.y);
-    el("line", { x1: tx, y1: ty, x2: dx, y2: dy, stroke: "#ef4444", "stroke-width": 1.6, "stroke-dasharray": "4,3", opacity: 0.9 }, dyn);
-    el("circle", { cx: dx, cy: dy, r: 12, fill: "none", stroke: "#ef4444", "stroke-width": 1.6, opacity: 0.85 }, dyn);
-    const midx = (tx + dx) / 2;
-    const midy = fr.nearest_def.dist < 4.5 ? Math.min(ty, dy) - 20 : (ty + dy) / 2 - 8;
-    const dLbl = el("text", { x: midx, y: midy, fill: "#fecaca", "font-size": 10.5, "font-weight": 700, "text-anchor": "middle" }, dyn);
-    dLbl.textContent = `${fr.nearest_def.dist.toFixed(1)} yd`;
+    el("line", { x1: tx, y1: ty, x2: dx, y2: dy, stroke: C_DEF, "stroke-width": 2.2, "stroke-dasharray": "5,4", opacity: 0.95 }, dyn);
+    el("circle", { cx: dx, cy: dy, r: 15.5, fill: "none", stroke: "#ef4444", "stroke-width": 2.2, opacity: 0.9 }, dyn);
+    if (fr.nearest_def.dist >= 5.0) {
+      drawCapsule(dyn, (tx + dx) / 2, (ty + dy) / 2 - 14, `${fr.nearest_def.dist.toFixed(1)} yds open`, "#ef4444", 12);
+    }
   }
 
-  // Draw all 22 players + orientation cone
-  for (const p of fr.players) {
+  // Draw players ordered so priority labels place first (Target WR -> Nearest Def -> Others)
+  const orderedPlayers = [...fr.players].sort((a, b) => {
+    const ra = a.is_target ? 0 : (fr.nearest_def && a.id === fr.nearest_def.id ? 1 : 2);
+    const rb = b.is_target ? 0 : (fr.nearest_def && b.id === fr.nearest_def.id ? 1 : 2);
+    return ra - rb;
+  });
+  for (const p of orderedPlayers) {
     const px = mapX(p.x), py = mapY(p.y);
     const rad = (p.o || 0) * Math.PI / 180;
-    const vx = Math.sin(rad), vy = -Math.cos(rad); // y inverted in SVG
-    const coneLen = p.is_target ? 18 : 13;
-    el("line", { x1: px, y1: py, x2: px + vx * coneLen, y2: py + vy * coneLen, stroke: p.is_target ? "#5eead4" : "#e2e8f0", "stroke-width": p.is_target ? 2.4 : 1.3, opacity: 0.8 }, dyn);
+    const vx = Math.sin(rad), vy = -Math.cos(rad);
+    const coneLen = p.is_target ? 24 : 17;
+    el("line", {
+      x1: px, y1: py, x2: px + vx * coneLen, y2: py + vy * coneLen,
+      stroke: p.is_target ? C_GOLD : "#e2e8f0", "stroke-width": p.is_target ? 3.0 : 1.7, opacity: 0.88
+    }, dyn);
 
-    let fill = p.side === "OFF" ? "#38bdf8" : "#f97316";
-    let r = 6.2;
-    let sw = 1.2, sc = "#0f172a";
     if (p.is_target) {
-      fill = curPlay.resid40 < 0 ? "#14b8a6" : "#f59e0b";
-      r = 8.8;
-      sw = 2.2;
-      sc = "#ffffff";
+      // Gold outer ring + dark gap + Cyan fill
+      el("circle", { cx: px, cy: py, r: 13.5, fill: "none", stroke: C_GOLD, "stroke-width": 2.8 }, dyn);
+      el("circle", { cx: px, cy: py, r: 10.2, fill: C_TARGET, stroke: "#0f172a", "stroke-width": 2.0 }, dyn);
     } else if (fr.nearest_def && p.id === fr.nearest_def.id) {
-      sc = "#ef4444"; sw = 2.0;
+      el("circle", { cx: px, cy: py, r: 9.0, fill: C_DEF, stroke: "#ffffff", "stroke-width": 2.0 }, dyn);
+    } else {
+      el("circle", { cx: px, cy: py, r: 8.2, fill: p.side === "OFF" ? C_OFF : C_DEF, stroke: "#0f172a", "stroke-width": 1.6 }, dyn);
     }
-    el("circle", { cx: px, cy: py, r, fill, stroke: sc, "stroke-width": sw }, dyn);
+
+    // Role capsule pills with smart anti-collision offsets
     if (p.is_target) {
-      // Offset label cleanly away from nearest defender to guarantee zero overlap even at 1.5 yd gap
-      let lx = px, ly = py - 15;
+      let lx = px, ly = py + 28;
       if (fr.nearest_def) {
         const dxp = px - mapX(fr.nearest_def.x), dyp = py - mapY(fr.nearest_def.y);
         const norm = Math.hypot(dxp, dyp) || 1;
-        lx = px + (dxp / norm) * 26;
-        ly = py + (dyp / norm) * 22 + (dyp >= 0 ? 12 : -8);
+        lx = px + (dxp / norm) * 40;
+        ly = py + (dyp / norm) * 28 + (dyp >= 0 ? 14 : -14);
       }
-      const tag = el("text", { x: lx, y: ly, fill: "#ffffff", "font-size": 11, "font-weight": 700, "text-anchor": "middle" }, dyn);
-      tag.textContent = curPlay.target_name.split(" ").pop() + ` (${p.s.toFixed(1)} yd/s)`;
-    } else if (p.pos && !(fr.nearest_def && p.id === fr.nearest_def.id && fr.nearest_def.dist < 4.0)) {
-      const ptag = el("text", { x: px, y: py + 17, fill: "#cbd5e1", "font-size": 9.5, "text-anchor": "middle", opacity: 0.85 }, dyn);
-      ptag.textContent = `${p.pos} (${p.s.toFixed(1)})`;
+      const last = curPlay.target_name.split(" ").pop();
+      drawCapsule(dyn, lx, ly, `Target: ${last} (${p.s.toFixed(1)} yd/s)`, C_GOLD, 13, "middle", true);
+    } else if (fr.nearest_def && p.id === fr.nearest_def.id && fr.target) {
+      const tx = mapX(fr.target.x), ty = mapY(fr.target.y);
+      const dxp = px - tx, dyp = py - ty;
+      const norm = Math.hypot(dxp, dyp) || 1;
+      const lx = px + (dxp / norm) * 42;
+      const ly = py + (dyp / norm) * 28 + (dyp >= 0 ? 14 : -16);
+      drawCapsule(dyn, lx, ly, `Nearest Def (${fr.nearest_def.dist.toFixed(1)} yd)`, C_DEF, 12.2, "middle", true);
+    } else {
+      const rTxt = `${humanRole(p.pos, p.side)} (${p.s.toFixed(1)})`;
+      drawCapsule(dyn, px, py + 24, rTxt, p.side === "OFF" ? C_OFF : C_DEF, 11.5, "middle", true);
     }
   }
 
-  // Draw ball
-  if (fr.ball) {
-    el("ellipse", { cx: mapX(fr.ball.x), cy: mapY(fr.ball.y), rx: 5.5, ry: 3.4, fill: "#a16207", stroke: "#facc15", "stroke-width": 1.3 }, dyn);
+  // Tactical Smart-Pause Milestone Callout Cards
+  const isCatch = curPlay.catch_t != null && Math.abs(fr.t - curPlay.catch_t) < 0.06;
+  const isBurst1s = curPlay.catch_t != null && Math.abs(fr.t - (curPlay.catch_t + 1.0)) < 0.06;
+  const isThrow = curPlay.throw_t != null && Math.abs(fr.t - curPlay.throw_t) < 0.06;
+  const isEnd = opts.forceEnd || curIdx >= curPlay.frames.length - 1 || ["tackle", "out_of_bounds", "touchdown"].includes(fr.event);
+  const corner = chooseCalloutCorner(fr);
+
+  if (isCatch && fr.target && fr.nearest_def) {
+    drawCalloutBox(dyn, corner, `KEY MOMENT · BALL CAUGHT (${fr.t.toFixed(1)}s)`, [
+      `Defender Gap: ${fr.nearest_def.dist.toFixed(2)} yds | Closing: ${fr.nearest_def.closing_v >= 0 ? "+" : ""}${fr.nearest_def.closing_v.toFixed(2)} yd/s`,
+      `Target Speed: ${fr.target.s.toFixed(2)} yd/s (${curPlay.archetype})`
+    ], C_GOLD);
+  } else if (isBurst1s && fr.target && fr.nearest_def) {
+    drawCalloutBox(dyn, corner, `KEY MOMENT · CATCH + 1.0s BURST (${fr.t.toFixed(1)}s)`, [
+      `Post-Catch Speed: ${fr.target.s.toFixed(2)} yd/s | Separation: ${fr.nearest_def.dist.toFixed(2)} yds`,
+      `Combine Profile: ${curPlay.forty_time.toFixed(2)}s 40 | Resid ${curPlay.resid40 >= 0 ? "+" : ""}${curPlay.resid40.toFixed(2)} yd/s`
+    ], C_TARGET);
+  } else if (isEnd) {
+    drawCalloutBox(dyn, corner, `PLAY RESULT (${fr.t.toFixed(1)}s)`, [
+      `YAC: +${curPlay.yac.toFixed(1)} yds  |  YAC-OE: ${curPlay.yac_oe >= 0 ? "+" : ""}${curPlay.yac_oe.toFixed(2)} yds`,
+      `Play EPA: ${curPlay.epa >= 0 ? "+" : ""}${curPlay.epa.toFixed(2)} (${curPlay.archetype})`
+    ], curPlay.yac_oe >= 0 ? C_TARGET : C_GOLD);
+  } else if (isThrow) {
+    drawCalloutBox(dyn, corner, `BALL RELEASED (${fr.t.toFixed(1)}s)`, [
+      `Pass Forward  |  Target WR Speed: ${fr.target ? fr.target.s.toFixed(2) : "--"} yd/s`
+    ], C_OFF);
   }
 
   renderChart(curPlay, curIdx);
@@ -348,23 +617,32 @@ function renderFrame(idx) {
 
 function selectPlay(key) {
   curPlay = DATA.plays.find(p => p.key === key) || DATA.plays[0];
+  document.getElementById("play-select").value = curPlay.key;
   document.getElementById("play-title").textContent = curPlay.title;
   document.getElementById("play-desc").textContent = curPlay.play_description;
   document.getElementById("combine-badge").textContent = `${curPlay.forty_time.toFixed(2)}s 40 | Resid ${curPlay.resid40 >= 0 ? "+" : ""}${curPlay.resid40.toFixed(2)} yd/s`;
-  document.getElementById("combine-badge").style.color = curPlay.resid40 < 0 ? "#14b8a6" : "#f59e0b";
   document.getElementById("matchup-badge").textContent = curPlay.matchup;
   document.getElementById("hud-outcome").textContent = `YAC-OE ${curPlay.yac_oe >= 0 ? "+" : ""}${curPlay.yac_oe.toFixed(2)} | EPA ${curPlay.epa >= 0 ? "+" : ""}${curPlay.epa.toFixed(2)}`;
-  document.getElementById("hud-outcome").style.color = curPlay.yac_oe >= 0 ? "#14b8a6" : "#f59e0b";
+  document.getElementById("hud-outcome").style.color = curPlay.yac_oe >= 0 ? "#22d3ee" : "#facc15";
   document.getElementById("frame-slider").max = curPlay.frames.length - 1;
   computeWindow(curPlay);
   renderFieldStatic(curPlay);
   renderFrame(0);
 }
 
-function togglePlay() {
+function restartTimerIfPlaying() {
+  if (!timer) return;
+  clearInterval(timer);
+  timer = setInterval(() => {
+    const next = curIdx + 1 >= curPlay.frames.length ? 0 : curIdx + 1;
+    renderFrame(next);
+  }, Math.round(100 / speedMult));
+}
+
+function togglePlay(forcePause = false) {
   const btn = document.getElementById("btn-play");
-  if (timer) {
-    clearInterval(timer);
+  if (timer || forcePause) {
+    if (timer) clearInterval(timer);
     timer = null;
     btn.textContent = "Play";
   } else {
@@ -372,15 +650,19 @@ function togglePlay() {
     timer = setInterval(() => {
       const next = curIdx + 1 >= curPlay.frames.length ? 0 : curIdx + 1;
       renderFrame(next);
-    }, 100);
+    }, Math.round(100 / speedMult));
   }
 }
 
-window.__setFrame = (key, idx) => {
+window.__setFrame = (key, idx, opts = {}) => {
   if (timer) { clearInterval(timer); timer = null; }
   if (!curPlay || curPlay.key !== key) selectPlay(key);
-  renderFrame(idx);
-  return curPlay.frames.length;
+  renderFrame(idx, opts);
+  return {
+    total: curPlay.frames.length,
+    throw_t: curPlay.throw_t,
+    catch_t: curPlay.catch_t,
+  };
 };
 
 fetch("broadcast_plays.json").then(r => r.json()).then(d => {
@@ -389,16 +671,38 @@ fetch("broadcast_plays.json").then(r => r.json()).then(d => {
   for (const p of DATA.plays) {
     const opt = document.createElement("option");
     opt.value = p.key;
-    opt.textContent = `${p.target_name} — ${p.route_ran} (${p.matchup})`;
+    opt.textContent = `${p.target_name} — ${p.archetype} (${p.matchup})`;
     sel.appendChild(opt);
   }
   sel.addEventListener("change", () => selectPlay(sel.value));
   document.getElementById("frame-slider").addEventListener("input", (e) => {
-    if (timer) togglePlay();
+    togglePlay(true);
     renderFrame(Number(e.target.value));
   });
-  document.getElementById("btn-play").addEventListener("click", togglePlay);
-  document.getElementById("btn-reset").addEventListener("click", () => { renderFrame(0); });
+  document.getElementById("btn-play").addEventListener("click", () => togglePlay(false));
+  document.getElementById("btn-prev").addEventListener("click", () => {
+    togglePlay(true);
+    renderFrame(Math.max(0, curIdx - 1));
+  });
+  document.getElementById("btn-next").addEventListener("click", () => {
+    togglePlay(true);
+    renderFrame(Math.min(curPlay.frames.length - 1, curIdx + 1));
+  });
+  document.getElementById("btn-speed").addEventListener("click", (e) => {
+    speedMult = speedMult === 1.0 ? 0.5 : 1.0;
+    e.target.textContent = `${speedMult.toFixed(1)}x`;
+    e.target.classList.toggle("active-speed", speedMult < 1.0);
+    restartTimerIfPlaying();
+  });
+  document.getElementById("btn-reset").addEventListener("click", () => {
+    togglePlay(true);
+    renderFrame(0);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.code === "Space") { e.preventDefault(); togglePlay(false); }
+    else if (e.code === "ArrowLeft") { togglePlay(true); renderFrame(Math.max(0, curIdx - 1)); }
+    else if (e.code === "ArrowRight") { togglePlay(true); renderFrame(Math.min(curPlay.frames.length - 1, curIdx + 1)); }
+  });
 
   const params = new URLSearchParams(window.location.search);
   if (params.get("capture") === "1") {
@@ -406,7 +710,7 @@ fetch("broadcast_plays.json").then(r => r.json()).then(d => {
     selectPlay(params.get("play") || DATA.plays[0].key);
   } else {
     selectPlay(params.get("play") || DATA.plays[0].key);
-    togglePlay();
+    togglePlay(false);
   }
 });
 </script>
