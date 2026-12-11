@@ -74,7 +74,7 @@
 <div class="shell">
   <div class="header">
     <div>
-      <div class="badge" id="badge-text">NEXT GEN STATS TACTICAL PLAY EXPLORER • REAL 10 HZ TRACKING</div>
+      <div class="badge" id="badge-text">NEXT GEN TRACKING TACTICAL PLAY EXPLORER • REAL 10 HZ COHORT FRAMES</div>
       <h1 id="play-title">Loading play...</h1>
       <div class="sub" id="play-desc"></div>
     </div>
@@ -104,13 +104,12 @@
   <div class="viz-stack">
     <div class="panel">
       <div class="panel-title">
-        <span id="field-caption">LIVE 22-PLAYER TRACKING WINDOW (YARD LINES &amp; ORIENTATION CONES)</span>
+        <span id="field-caption">SUNDAY TRACKED COHORT WINDOW (2023–2025 DRAFT CLASS PLAYERS &amp; ORIENTATION CONES)</span>
         <div class="legend">
-          <span><span class="dot" style="background:#38bdf8;"></span>Offense</span>
-          <span><span class="dot" style="background:#f97316;"></span>Defense</span>
-          <span><span class="dot" style="background:#14b8a6;"></span>Tracked Target WR + 1.5s Trail</span>
-          <span><span class="dot" style="background:#ef4444;"></span>Nearest Defender Ring</span>
-          <span><span class="dot" style="background:#854d0e;border:1px solid #facc15;"></span>Football</span>
+          <span><span class="dot" style="background:#38bdf8;"></span>Offense (Cohort)</span>
+          <span><span class="dot" style="background:#f97316;"></span>Defense (Cohort)</span>
+          <span><span class="dot" style="background:#14b8a6;"></span>Target WR + 1.5s Trail</span>
+          <span><span class="dot" style="background:#ef4444;"></span>Nearest Defender Gap</span>
         </div>
       </div>
       <svg id="field-svg" viewBox="0 0 1100 390"></svg>
@@ -223,7 +222,8 @@ function renderChart(play, idx) {
     const kx = cx(play.catch_t);
     el("rect", { x: kx, y: padT, width: Math.max(4, cx(Math.min(maxT, play.catch_t + 1.0)) - kx), height: gh, fill: "#14b8a6", opacity: 0.12 }, svg);
     el("line", { x1: kx, y1: padT, x2: kx, y2: H - padB, stroke: "#14b8a6", "stroke-width": 1.6 }, svg);
-    const kl = el("text", { x: kx + 4, y: padT + 11, fill: "#14b8a6", "font-size": 10.5, "font-weight": 700 }, svg);
+    const nearRight = kx > W - padR - 145;
+    const kl = el("text", { x: nearRight ? kx - 5 : kx + 4, y: padT + 11, fill: "#14b8a6", "font-size": 10.5, "font-weight": 700, "text-anchor": nearRight ? "end" : "start" }, svg);
     kl.textContent = `Catch (${play.catch_t}s) + 1s Burst`;
   }
 
@@ -321,8 +321,19 @@ function renderFrame(idx) {
     }
     el("circle", { cx: px, cy: py, r, fill, stroke: sc, "stroke-width": sw }, dyn);
     if (p.is_target) {
-      const tag = el("text", { x: px, y: py - 13, fill: "#ffffff", "font-size": 11, "font-weight": 700, "text-anchor": "middle" }, dyn);
+      // Offset label cleanly away from nearest defender to guarantee zero overlap even at 1.5 yd gap
+      let lx = px, ly = py - 15;
+      if (fr.nearest_def) {
+        const dxp = px - mapX(fr.nearest_def.x), dyp = py - mapY(fr.nearest_def.y);
+        const norm = Math.hypot(dxp, dyp) || 1;
+        lx = px + (dxp / norm) * 26;
+        ly = py + (dyp / norm) * 22 + (dyp >= 0 ? 12 : -8);
+      }
+      const tag = el("text", { x: lx, y: ly, fill: "#ffffff", "font-size": 11, "font-weight": 700, "text-anchor": "middle" }, dyn);
       tag.textContent = curPlay.target_name.split(" ").pop() + ` (${p.s.toFixed(1)} yd/s)`;
+    } else if (p.pos) {
+      const ptag = el("text", { x: px, y: py + 17, fill: "#cbd5e1", "font-size": 9.5, "text-anchor": "middle", opacity: 0.85 }, dyn);
+      ptag.textContent = `${p.pos} (${p.s.toFixed(1)})`;
     }
   }
 
